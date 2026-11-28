@@ -165,6 +165,18 @@ export async function api<T>(path: string, opts: RequestOptions = {}): Promise<T
   return (text ? JSON.parse(text) : null) as T
 }
 
+/** GET a binary resource (e.g. a call recording) with the staff session; returns a Blob. */
+export async function apiBlob(path: string): Promise<Blob> {
+  const send = () => {
+    const token = tokens.staff()?.accessToken
+    return fetch(`${API_BASE}${path}`, { headers: token ? { authorization: `Bearer ${token}` } : {} })
+  }
+  let res = await send()
+  if (res.status === 401 && (await refreshStaff())) res = await send()
+  if (!res.ok) throw await errorFrom(res)
+  return res.blob()
+}
+
 /** PUT a file straight to a presigned S3/MinIO URL. */
 export async function putToPresigned(url: string, file: File, onProgress?: (pct: number) => void) {
   await new Promise<void>((resolve, reject) => {

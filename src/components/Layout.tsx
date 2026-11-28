@@ -1,4 +1,4 @@
-import { BarChart3, Briefcase, ChevronDown, LayoutDashboard, LogOut, Menu, ScrollText, Settings, Users, Video, X } from 'lucide-react'
+import { BarChart3, Briefcase, ChevronDown, LayoutDashboard, LogOut, Menu, PhoneCall, ScrollText, Settings, Users, Video, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
@@ -19,6 +19,7 @@ const NAV: Array<{ section: string; items: NavItem[] }> = [
     items: [
       { to: '/', label: 'Dashboard', icon: LayoutDashboard },
       { to: '/jobs', label: 'Jobs', icon: Briefcase },
+      { to: '/campaigns', label: 'Call campaigns', icon: PhoneCall },
       { to: '/interviews', label: 'Interviews', icon: Video },
       { to: '/analytics', label: 'Analytics', icon: BarChart3, show: (a) => a.canEdit },
     ],

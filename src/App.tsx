@@ -5,6 +5,9 @@ import { Spinner } from './components/ui'
 import { useAuth } from './lib/auth'
 
 const Analytics = lazy(() => import('./pages/Analytics'))
+const CampaignsList = lazy(() => import('./pages/campaigns/CampaignsList'))
+const CampaignNew = lazy(() => import('./pages/campaigns/CampaignNew'))
+const CampaignDetail = lazy(() => import('./pages/campaigns/CampaignDetail'))
 const Audit = lazy(() => import('./pages/Audit'))
 const AcceptInvite = lazy(() => import('./pages/auth/AcceptInvite'))
 const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'))
@@ -87,6 +90,16 @@ export default function App() {
           />
           <Route path="jobs/:jobId" element={<JobDetail />} />
           <Route path="candidates/:candidateId" element={<CandidateProfile />} />
+          <Route path="campaigns" element={<CampaignsList />} />
+          <Route
+            path="campaigns/new"
+            element={
+              <RequireEditor>
+                <CampaignNew />
+              </RequireEditor>
+            }
+          />
+          <Route path="campaigns/:campaignId" element={<CampaignDetail />} />
           <Route path="interviews" element={<InterviewsList />} />
           <Route path="interviews/:interviewId" element={<InterviewDetail />} />
           <Route

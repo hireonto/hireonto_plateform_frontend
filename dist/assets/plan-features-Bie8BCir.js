@@ -1,1 +1,0 @@
-import{I as e,y as t}from"./index-9j7OdxMX.js";var n=()=>e({queryKey:[`plan-features`],queryFn:()=>t(`/recruitment/plan-features`),staleTime:6e4});export{n as t};

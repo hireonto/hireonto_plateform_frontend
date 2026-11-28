@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ArrowLeft, Ban, ExternalLink, FileText, History, MapPin, PauseCircle, Phone, Search, Send, Sparkles, Star, Upload, Users } from 'lucide-react'
+import { ArrowLeft, Ban, ExternalLink, FileText, History, MapPin, PauseCircle, Phone, PhoneCall, Search, Send, Sparkles, Star, Upload, Users } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { toast } from 'sonner'
 import { CANDIDATE_STATUS_ORDER, CandidateStatusBadge, candidateStatusLabel } from '../../components/status'
 import {
@@ -212,6 +212,7 @@ function Pipeline({ job, rows, loading }: { job: Job; rows: CandidateJob[] | und
   const selectedRows = all.filter((r) => selected.has(r.id))
   // Shortlisted candidates can be invited even without an email on file; the invite dialog asks for one.
   const invitable = selectedRows.filter((r) => r.status === 'SHORTLISTED')
+  const navigate = useNavigate()
   const allShownSelected = shown.length > 0 && shown.every((r) => selected.has(r.id))
   const toggle = (id: string) =>
     setSelected((s) => {
@@ -393,6 +394,15 @@ function Pipeline({ job, rows, loading }: { job: Job; rows: CandidateJob[] | und
               title="Only shortlisted candidates can be invited"
             >
               Send AI interview{invitable.length ? ` (${invitable.length})` : ''}
+            </Button>
+            <Button
+              size="sm"
+              icon={<PhoneCall className="size-3.5" />}
+              disabled={!selectedRows.length || !pstnOn}
+              onClick={() => navigate(`/campaigns/new?jobId=${job.id}&cj=${selectedRows.map((r) => r.id).join(',')}`)}
+              title={pstnOn ? 'AI phone screening: CTC, notice period, experience, skills' : 'Upgrade plan for PSTN outbound'}
+            >
+              AI screening call ({selectedRows.length})
             </Button>
             <Button
               size="sm"
