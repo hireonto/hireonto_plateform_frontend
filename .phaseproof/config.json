@@ -1,0 +1,11 @@
+{
+  "checks": [
+    "npx tsc -b --noEmit",
+    "npm run lint"
+  ],
+  "docPaths": [
+    "docs/",
+    "phases/",
+    "design/"
+  ]
+}
