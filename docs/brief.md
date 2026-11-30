@@ -26,5 +26,6 @@ Start here: [WORKLIST.md](../WORKLIST.md) · [phases](../phases/README.md) · [d
 
 | # | Phase | Done means |
 |---|---|---|
-| 01 | integrity-consent-and-review | Candidates accept a recorded integrity notice; recruiters review the integrity timeline and report on a completed interview ([scope](../phases/phase-01-integrity-consent-and-review/scope.md)) |
-| 02 | ai-phone-screening | A recruiter runs a screening campaign end to end against the production API |
+| 01 | light-theme | The portal opens in a light theme by default, with a switch to dark that is remembered per browser ([scope](../phases/phase-01-light-theme/scope.md)) |
+| 02 | integrity-consent-and-review | Candidates accept a recorded integrity notice; recruiters review the integrity timeline and report on a completed interview ([scope](../phases/phase-02-integrity-consent-and-review/scope.md)) |
+| 03 | ai-phone-screening | A recruiter runs a screening campaign end to end against the production API |

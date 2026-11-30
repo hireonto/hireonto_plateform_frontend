@@ -1,4 +1,4 @@
-# Phase 01 - integrity-consent-and-review
+# Phase 02 - integrity-consent-and-review
 
 **Goal:** At companies with integrity analysis on, show candidates an accurate notice of what is logged and record their consent on the server, and let recruiters review an interview's integrity timeline and report; at every other company, change nothing.
 
@@ -40,6 +40,8 @@
 **Budget:** 900 lines, 6 files
 
 ## Decisions
+
+- Consent notice (owner, 2026-11-30): D01 must disclose everything the integrity timeline will show, including the AI interviewer's analysis (for example whether an answer seems read out), the candidate remarks it flags, its integrity flags, and disconnections; and the "never an automatic decision" line must be reworded, because strikes do end the interview. To be written into screens.md D01 when this phase is re-reviewed. Raised by the 2026-11-30 docs review.
 
 - Candidates at flag-off companies see exactly today's modal. The owner chose (2026-11-29) to correct the inaccurate rules wording only where integrity is on.
 - The integrity section is a card, not a tab, so the existing layout stays.

@@ -1,11 +1,11 @@
-# Phase 01 screens
+# Phase 02 screens
 
 | ID | Screen | States | Export |
 |---|---|---|---|
 | D01 | Candidate start modal, integrity variant (flag on only) | notice loading, default, consent ticked | docs/design/exports/D01-consent-notice.png |
 | D02 | Recruiter interview page, AI Interview Integrity section | loading, empty timeline, filled, not finished, interviewer read-only, error | docs/design/exports/D02-integrity-section.png |
 
-Exports are produced by `/phaseproof:design 01` after this doc passes review.
+Exports are produced by `/phaseproof:design 02` after this doc passes review.
 
 ## D01 · Candidate start modal, integrity variant
 
